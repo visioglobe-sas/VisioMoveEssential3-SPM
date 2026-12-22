@@ -21,7 +21,7 @@ let package = Package(
     ],
     targets: [
         // BEGIN BINARY TARGET
-        .binaryTarget(name: "VisioMoveEssential3", url: "https://my-develop.staging-2022.visioglobe.com/sdks/VisioMoveEssential3-iOS-3.0.0-20261222.xcframework.zip", checksum: "1ffb3211d0dbb2a7a7b7533dc28b6fa4e8418e20321525e0953e1dbb86a4fbc9"),
+        .binaryTarget(name: "VisioMoveEssential3", url: "https://my-develop.staging-2022.visioglobe.com/sdks/VisioMoveEssential3-iOS-3.0.0-20261222.xcframework.zip", checksum: "b1edf170e3f3cbd0bd214e7cdb41a7cdc9808e47780194ad6380a870b2b157fa"),
         // END BINARY TARGET
     ]
 )

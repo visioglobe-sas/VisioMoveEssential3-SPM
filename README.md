@@ -18,7 +18,8 @@ Xcode 26 or later is required.
 
 In Xcode, choose **File > Add Package Dependencies…**, then either:
 
-- enter the URL of the VisioMoveEssential3 package repository, or
+- enter `https://github.com/visioglobe-sas/VisioMoveEssential3-SPM` with the dependency rule
+  **Up to Next Major Version** from `3.0.0`, or
 - click **Add Local…** and select this directory (the one that contains `Package.swift`).
 
 Add the `VisioMoveEssential3` library to your app target.
@@ -27,14 +28,16 @@ In a `Package.swift` manifest:
 
 ```swift
 dependencies: [
-    .package(url: "<VisioMoveEssential3 package repository URL>", from: "3.0.0"),
+    .package(url: "https://github.com/visioglobe-sas/VisioMoveEssential3-SPM", from: "3.0.0"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
-        .product(name: "VisioMoveEssential3", package: "VisioMoveEssential3"),
+        .product(name: "VisioMoveEssential3", package: "VisioMoveEssential3-SPM"),
     ]),
 ]
 ```
+
+The package downloads the SDK binary (XCFramework) from Visioglobe's servers when it's resolved.
 
 ## Quick start
 
@@ -65,26 +68,13 @@ struct MapScreen: View {
 
 ## Examples
 
-`Examples/VisioMoveEssential3Examples` is a multiplatform app (iOS, macOS, visionOS) that uses this package.
-It's a catalog of small, independent demos, each in its own file under `Demos/`:
+A ready-to-run example app (iOS, macOS, visionOS), with a demo venue and a catalog of small, independent demos
+(camera, routing, position tracking, dynamic content, search, events, appearance, localization…), is available at:
 
-| Demo | Shows |
-| --- | --- |
-| Basic map | Loading a venue and displaying it with the built-in interface |
-| Camera | `goToGlobal`, `goToBuilding`, `goToFloor`, `goToPOI`, `goTo(_:)`, chained animations |
-| Routing | Single and multi-destination routes, trace style, SwiftUI route markers, step-by-step instructions |
-| Position tracking | A simulated walk along a route, tracking modes, leaving the route |
-| Dynamic content | Surface colors, images, labels, lines, SwiftUI markers, and foreign markers |
-| Custom search | Your own search interface, built from the venue's data model |
-| Events | Observable view properties and the `events()` sequence |
-| Appearance | Colors, color scheme, and the parts of the built-in interface |
-| Localization | Switching languages, and overriding the SDK's strings from the app |
-| Lifecycle | Loading and unloading a venue, and displaying it in several views |
-| Published map | Downloading a map from the Visioglobe map server by its hash |
-| Augmented reality | Rendering the venue on a real surface (iOS) |
+https://my-develop.staging-2022.visioglobe.com/sdks/VisioMoveEssential-iOS-V3-Examples.zip
 
-Open `Examples/VisioMoveEssential3Examples/VisioMoveEssential3Examples.xcodeproj`, select your development
-team, then build and run.
+Unzip it, open `VisioMoveEssential3Examples.xcodeproj`, select your development team, then build and run:
+Xcode downloads this package automatically.
 
 ## Documentation
 
